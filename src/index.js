@@ -2,6 +2,9 @@ require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
+const swaggerUi = require('swagger-ui-express');
+const swaggerJSDoc = require('swagger-jsdoc');
+
 const db = require('./config/sequelize');
 const apiRoutes = require('./routes/v1');
 const { notFound, errorHandler } = require('./middlewares/error.middleware');
@@ -10,6 +13,28 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
+
+// Konfigurasi Swagger
+const swaggerSpec = swaggerJSDoc({
+  definition: {
+    openapi: '3.0.3',
+    info: {
+      title: 'KopiLokal API',
+      version: '1.0.0',
+      description: 'Dokumentasi REST API KopiLokal'
+    },
+    servers: [
+      {
+        url: '/api/v1',
+        description: 'KopiLokal API'
+      }
+    ]
+  },
+  apis: ['./src/routes/v1/*.js']
+});
+
+// Dokumentasi API
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
 app.get('/health', async (req, res, next) => {
   try {
