@@ -9,6 +9,7 @@ const sequelize = new Sequelize(
     host: process.env.PG_HOST || 'localhost',
     port: Number(process.env.PG_PORT || 5432),
     dialect: 'postgres',
+    dialectModule: require('pg'),
     logging: false,
     dialectOptions: process.env.PG_HOST?.endsWith('.neon.tech')
       ? {
