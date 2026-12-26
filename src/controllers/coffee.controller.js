@@ -1,100 +1,89 @@
 const { QueryTypes } = require("sequelize");
 const db = require("../config/sequelize");
 
-exports.getAll = async (req, res) => {
+// GET ALL + SEARCH
+exports.getAll = async (req, res, next) => {
   try {
+    const search = String(req.query.search || "").trim();
+
     const rows = await db.query(
       `SELECT c.*, k.nama_kategori
        FROM coffee c
        JOIN kategori k ON c.kategori_id = k.id
+       WHERE c.nama ILIKE :search
        ORDER BY c.id DESC`,
-      { type: QueryTypes.SELECT }
+      {
+        replacements: { search: `%${search}%` },
+        type: QueryTypes.SELECT
+      }
     );
 
     res.json(rows);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-exports.getOne = async (req, res) => {
+// GET ONE
+exports.getOne = async (req, res, next) => {
   try {
+    const { id } = req.params;
+
     const rows = await db.query(
       `SELECT c.*, k.nama_kategori
        FROM coffee c
        JOIN kategori k ON c.kategori_id = k.id
        WHERE c.id = :id`,
       {
-        replacements: { id: req.params.id },
+        replacements: { id },
         type: QueryTypes.SELECT
       }
     );
 
     if (!rows.length) {
       return res.status(404).json({
-        message: "Menu tidak ditemukan."
+        message: "Coffee tidak ditemukan"
       });
     }
 
     res.json(rows[0]);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-exports.create = async (req, res) => {
+// CREATE
+exports.create = async (req, res, next) => {
   try {
     const {
-      nama,
-      kategori_id,
-      harga,
-      deskripsi = null,
-      stok = 0,
-      gambar = null
+      nama, kategori_id, harga, deskripsi, stok, gambar
     } = req.body;
-
-    if (!nama || !kategori_id || harga == null) {
-      return res.status(400).json({
-        message: "Nama, kategori, dan harga wajib diisi."
-      });
-    }
 
     const [rows] = await db.query(
       `INSERT INTO coffee
        (nama, kategori_id, harga, deskripsi, stok, gambar)
        VALUES
        (:nama, :kategori_id, :harga, :deskripsi, :stok, :gambar)
-       RETURNING id`,
+       RETURNING *`,
       {
         replacements: {
-          nama,
-          kategori_id,
-          harga,
-          deskripsi,
-          stok,
-          gambar
+          nama, kategori_id, harga, deskripsi, stok, gambar
         }
       }
     );
 
-    res.status(201).json({
-      message: "Menu berhasil ditambahkan.",
-      id: rows[0].id
-    });
+    res.status(201).json(rows[0]);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-exports.update = async (req, res) => {
+// UPDATE
+exports.update = async (req, res, next) => {
   try {
+    const { id } = req.params;
     const {
-      nama,
-      kategori_id,
-      harga,
-      deskripsi = null,
-      stok = 0,
-      gambar = null
+      nama, kategori_id, harga, deskripsi, stok, gambar
     } = req.body;
 
     const [rows] = await db.query(
@@ -106,55 +95,50 @@ exports.update = async (req, res) => {
            stok = :stok,
            gambar = :gambar
        WHERE id = :id
-       RETURNING id`,
+       RETURNING *`,
       {
         replacements: {
-          id: req.params.id,
-          nama,
-          kategori_id,
-          harga,
-          deskripsi,
-          stok,
-          gambar
+          id, nama, kategori_id, harga, deskripsi, stok, gambar
         }
       }
     );
 
     if (!rows.length) {
       return res.status(404).json({
-        message: "Menu tidak ditemukan."
+        message: "Coffee tidak ditemukan"
       });
     }
 
-    res.json({
-      message: "Menu berhasil diperbarui."
-    });
+    res.json(rows[0]);
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
 
-exports.remove = async (req, res) => {
+// DELETE
+exports.remove = async (req, res, next) => {
   try {
+    const { id } = req.params;
+
     const [rows] = await db.query(
       `DELETE FROM coffee
        WHERE id = :id
        RETURNING id`,
       {
-        replacements: { id: req.params.id }
+        replacements: { id }
       }
     );
 
     if (!rows.length) {
       return res.status(404).json({
-        message: "Menu tidak ditemukan."
+        message: "Coffee tidak ditemukan"
       });
     }
 
     res.json({
-      message: "Menu berhasil dihapus."
+      message: "Coffee berhasil dihapus"
     });
   } catch (error) {
-    res.status(500).json({ message: error.message });
+    next(error);
   }
 };
