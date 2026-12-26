@@ -45,4 +45,10 @@ async function startServer() {
   }
 }
 
-startServer();
+// Jalankan server lokal jika bukan di Vercel
+if (!process.env.VERCEL) {
+  startServer();
+}
+
+// Export aplikasi untuk Vercel
+module.exports = app;
