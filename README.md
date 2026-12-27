@@ -62,3 +62,16 @@ Untuk endpoint admin, ubah role akun admin menjadi `admin` melalui phpMyAdmin se
 ```
 - Transaksi hanya mencatat metode dan status pembayaran; belum terhubung ke payment gateway.
 - Nama tabel dan kolom mengikuti rancangan tabel KopiLokal: `user`, `kategori`, `coffee`, `pesanan`, `detail_pesanan`, `transaksi`.
+
+## Progress Tugas Akhir PWS
+
+| Pertemuan | Progress |
+|-----------|----------|
+| 9 | Analisis kebutuhan project KopiLokal dan perancangan fitur. |
+| 10 | Membuat struktur backend Node.js dan Express.js. |
+| 11 | Membuat database MySQL dan menghubungkannya dengan backend. |
+| 12 | Membuat fitur registrasi, login, dan autentikasi JWT. |
+| 13 | Membuat endpoint CRUD kategori dan coffee. |
+| 14 | Mengembangkan endpoint pesanan dan transaksi. |
+| 15 | Menguji endpoint menggunakan Swagger dan memperbaiki error. |
+| 16 | Deploy backend ke Vercel, merapikan README, dan menyiapkan pengumpulan GitHub. |
