@@ -1,7 +1,9 @@
+
 require('dotenv').config();
 
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 const swaggerUi = require('swagger-ui-express');
 const swaggerJSDoc = require('swagger-jsdoc');
 
@@ -15,6 +17,10 @@ app.use(cors());
 app.use(express.json());
 
 // Konfigurasi Swagger
+const swaggerPath = path
+  .resolve(__dirname, 'routes', 'v1', '*.js')
+  .replace(/\\/g, '/');
+
 const swaggerSpec = swaggerJSDoc({
   definition: {
     openapi: '3.0.3',
@@ -30,12 +36,20 @@ const swaggerSpec = swaggerJSDoc({
       }
     ]
   },
-  apis: ['./src/routes/v1/*.js']
+  apis: [swaggerPath]
 });
 
-// Dokumentasi API
-app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+console.log('Lokasi Swagger:', swaggerPath);
+console.log('Endpoint Swagger:', Object.keys(swaggerSpec.paths || {}));
 
+// Dokumentasi Swagger
+app.use(
+  '/api-docs',
+  swaggerUi.serve,
+  swaggerUi.setup(swaggerSpec)
+);
+
+// Health check
 app.get('/health', async (req, res, next) => {
   try {
     await db.authenticate();
@@ -49,7 +63,20 @@ app.get('/health', async (req, res, next) => {
   }
 });
 
+// Halaman utama API
+app.get('/', (req, res) => {
+  res.json({
+    message: 'Selamat datang di KopiLokal API',
+    status: 'OK',
+    documentation: '/api-docs',
+    health: '/health'
+  });
+});
+
+// API routes
 app.use('/api/v1', apiRoutes);
+
+// Error handling
 app.use(notFound);
 app.use(errorHandler);
 
