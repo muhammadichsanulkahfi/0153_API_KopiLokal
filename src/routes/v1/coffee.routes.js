@@ -1,21 +1,27 @@
+
 const router = require('express').Router();
 const c = require('../../controllers/coffee.controller');
-const { authenticateToken, requireAdmin } = require('../../middlewares/auth.middleware');
+const {
+  authenticateToken,
+  requireAdmin
+} = require('../../middlewares/auth.middleware');
 
 /**
  * @swagger
  * tags:
  *   - name: Coffee
  *     description: Pengelolaan data coffee
+ *
  * components:
- *   securitySchemes:
- *     bearerAuth:
- *       type: http
- *       scheme: bearer
- *       bearerFormat: JWT
  *   schemas:
  *     CoffeeInput:
  *       type: object
+ *       required:
+ *         - nama
+ *         - kategori_id
+ *         - harga
+ *         - deskripsi
+ *         - stok
  *       properties:
  *         nama:
  *           type: string
@@ -35,6 +41,7 @@ const { authenticateToken, requireAdmin } = require('../../middlewares/auth.midd
  *         gambar:
  *           type: string
  *           nullable: true
+ *           example: https://example.com/kopi-susu.jpg
  */
 
 /**
@@ -49,7 +56,7 @@ const { authenticateToken, requireAdmin } = require('../../middlewares/auth.midd
  *         required: false
  *         schema:
  *           type: string
- *         example: gula
+ *           example: Kopi Susu
  *     responses:
  *       200:
  *         description: Daftar coffee berhasil ditampilkan
@@ -68,6 +75,7 @@ router.get('/', c.getAll);
  *         required: true
  *         schema:
  *           type: integer
+ *           example: 1
  *     responses:
  *       200:
  *         description: Detail coffee berhasil ditampilkan
@@ -114,6 +122,7 @@ router.post('/', authenticateToken, requireAdmin, c.create);
  *         required: true
  *         schema:
  *           type: integer
+ *           example: 1
  *     requestBody:
  *       required: true
  *       content:
@@ -142,6 +151,7 @@ router.put('/:id', authenticateToken, requireAdmin, c.update);
  *         required: true
  *         schema:
  *           type: integer
+ *           example: 1
  *     responses:
  *       200:
  *         description: Coffee berhasil dihapus

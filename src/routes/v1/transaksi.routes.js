@@ -6,13 +6,16 @@ const { authenticateToken, requireAdmin } = require('../../middlewares/auth.midd
 /**
  * @swagger
  * tags:
- *   name: Transaksi
- *   description: Pengelolaan transaksi kopi
+ *   - name: Transaksi
+ *     description: Pengelolaan transaksi kopi
  *
  * components:
  *   schemas:
  *     TransaksiInput:
  *       type: object
+ *       required:
+ *         - pesananId
+ *         - metodePembayaran
  *       properties:
  *         pesananId:
  *           type: integer
@@ -20,6 +23,14 @@ const { authenticateToken, requireAdmin } = require('../../middlewares/auth.midd
  *         metodePembayaran:
  *           type: string
  *           example: transfer
+ *     TransaksiStatusInput:
+ *       type: object
+ *       required:
+ *         - status
+ *       properties:
+ *         status:
+ *           type: string
+ *           example: berhasil
  */
 
 /**
@@ -72,19 +83,16 @@ router.get('/me', authenticateToken, c.getMine);
  *       - in: path
  *         name: id
  *         required: true
+ *         description: ID transaksi
  *         schema:
  *           type: integer
- *         description: ID transaksi
+ *           example: 1
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               status:
- *                 type: string
- *                 example: berhasil
+ *             $ref: '#/components/schemas/TransaksiStatusInput'
  *     responses:
  *       200:
  *         description: Status transaksi berhasil diubah

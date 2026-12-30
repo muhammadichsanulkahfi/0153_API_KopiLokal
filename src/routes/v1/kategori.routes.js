@@ -6,8 +6,8 @@ const { authenticateToken, requireAdmin } = require('../../middlewares/auth.midd
 /**
  * @swagger
  * tags:
- *   name: Kategori
- *   description: Pengelolaan kategori kopi
+ *   - name: Kategori
+ *     description: Pengelolaan kategori kopi
  *
  * components:
  *   schemas:
@@ -71,6 +71,7 @@ router.post('/', authenticateToken, requireAdmin, c.create);
  *         required: true
  *         schema:
  *           type: integer
+ *           example: 1
  *     requestBody:
  *       required: true
  *       content:
@@ -99,6 +100,7 @@ router.put('/:id', authenticateToken, requireAdmin, c.update);
  *         required: true
  *         schema:
  *           type: integer
+ *           example: 1
  *     responses:
  *       200:
  *         description: Kategori berhasil dihapus

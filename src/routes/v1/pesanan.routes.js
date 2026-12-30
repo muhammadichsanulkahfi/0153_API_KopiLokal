@@ -6,13 +6,16 @@ const { authenticateToken, requireAdmin } = require('../../middlewares/auth.midd
 /**
  * @swagger
  * tags:
- *   name: Pesanan
- *   description: Pengelolaan pesanan kopi
+ *   - name: Pesanan
+ *     description: Pengelolaan pesanan kopi
  *
  * components:
  *   schemas:
  *     PesananInput:
  *       type: object
+ *       required:
+ *         - coffeeId
+ *         - jumlah
  *       properties:
  *         coffeeId:
  *           type: integer
@@ -20,6 +23,14 @@ const { authenticateToken, requireAdmin } = require('../../middlewares/auth.midd
  *         jumlah:
  *           type: integer
  *           example: 2
+ *     PesananStatusInput:
+ *       type: object
+ *       required:
+ *         - status
+ *       properties:
+ *         status:
+ *           type: string
+ *           example: selesai
  */
 
 /**
@@ -72,19 +83,16 @@ router.get('/me', authenticateToken, c.getMine);
  *       - in: path
  *         name: id
  *         required: true
+ *         description: ID pesanan
  *         schema:
  *           type: integer
- *         description: ID pesanan
+ *           example: 1
  *     requestBody:
  *       required: true
  *       content:
  *         application/json:
  *           schema:
- *             type: object
- *             properties:
- *               status:
- *                 type: string
- *                 example: selesai
+ *             $ref: '#/components/schemas/PesananStatusInput'
  *     responses:
  *       200:
  *         description: Status pesanan berhasil diubah

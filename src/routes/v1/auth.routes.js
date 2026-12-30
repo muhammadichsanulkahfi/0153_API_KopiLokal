@@ -1,3 +1,4 @@
+
 const router = require('express').Router();
 const controller = require('../../controllers/auth.controller');
 const { authenticateToken } = require('../../middlewares/auth.middleware');
@@ -7,10 +8,15 @@ const { authenticateToken } = require('../../middlewares/auth.middleware');
  * tags:
  *   - name: Auth
  *     description: Registrasi dan autentikasi pengguna
+ *
  * components:
  *   schemas:
  *     RegisterInput:
  *       type: object
+ *       required:
+ *         - username
+ *         - email
+ *         - password
  *       properties:
  *         username:
  *           type: string
@@ -23,8 +29,12 @@ const { authenticateToken } = require('../../middlewares/auth.middleware');
  *           type: string
  *           format: password
  *           example: KopiLokal123
+ *
  *     LoginInput:
  *       type: object
+ *       required:
+ *         - email
+ *         - password
  *       properties:
  *         email:
  *           type: string
@@ -34,8 +44,11 @@ const { authenticateToken } = require('../../middlewares/auth.middleware');
  *           type: string
  *           format: password
  *           example: KopiLokal123
+ *
  *     RefreshInput:
  *       type: object
+ *       required:
+ *         - refreshToken
  *       properties:
  *         refreshToken:
  *           type: string
