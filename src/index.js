@@ -4,7 +4,6 @@ require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
 const path = require('path');
-const swaggerUi = require('swagger-ui-express');
 const swaggerJSDoc = require('swagger-jsdoc');
 
 const db = require('./config/sequelize');
@@ -48,12 +47,58 @@ app.get('/api-docs.json', (req, res) => {
   res.json(swaggerSpec);
 });
 
-// Dokumentasi Swagger UI
-app.use(
-  '/api-docs',
-  swaggerUi.serve,
-  swaggerUi.setup(swaggerSpec)
-);
+// Dokumentasi Swagger UI untuk Vercel
+app.get('/api-docs', (req, res) => {
+  res.send(`
+    <!DOCTYPE html>
+    <html lang="id">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>KopiLokal API Documentation</title>
+
+      <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css">
+
+      <style>
+        body {
+          margin: 0;
+          background: #f7f0e5;
+        }
+
+        .topbar {
+          display: none;
+        }
+
+        .swagger-ui .info .title {
+          color: #5d3825;
+        }
+      </style>
+    </head>
+
+    <body>
+      <div id="swagger-ui"></div>
+
+      <script src="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js"></script>
+
+      <script>
+        window.onload = function () {
+          SwaggerUIBundle({
+            url: '/api-docs.json',
+            dom_id: '#swagger-ui',
+            deepLinking: true,
+            presets: [
+              SwaggerUIBundle.presets.apis,
+              SwaggerUIBundle.SwaggerUIStandalonePreset
+            ],
+            layout: 'StandaloneLayout'
+          });
+        };
+      </script>
+    </body>
+    </html>
+  `);
+});
 
 // Health check
 app.get('/health', async (req, res, next) => {
