@@ -91,7 +91,7 @@ app.get('/api-docs', (req, res) => {
               SwaggerUIBundle.presets.apis,
               SwaggerUIBundle.SwaggerUIStandalonePreset
             ],
-            layout: 'StandaloneLayout'
+            layout: 'BaseLayout'
           });
         };
       </script>
@@ -156,3 +156,4 @@ if (!process.env.VERCEL) {
 
 // Export aplikasi untuk Vercel
 module.exports = app;
+
