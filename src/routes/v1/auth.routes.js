@@ -53,6 +53,20 @@ const { authenticateToken } = require('../../middlewares/auth.middleware');
  *         refreshToken:
  *           type: string
  *           example: masukkan_refresh_token
+ *
+ *     UpdateProfileInput:
+ *       type: object
+ *       required:
+ *         - nama
+ *         - email
+ *       properties:
+ *         nama:
+ *           type: string
+ *           example: Muhammad Ikhsanul Kahfi
+ *         email:
+ *           type: string
+ *           format: email
+ *           example: user@example.com
  */
 
 /**
@@ -130,5 +144,31 @@ router.post('/refresh', controller.refresh);
  *         description: Access token tidak valid atau tidak tersedia
  */
 router.post('/logout', authenticateToken, controller.logout);
+
+/**
+ * @swagger
+ * /auth/profile:
+ *   put:
+ *     summary: Memperbarui profil pengguna
+ *     tags: [Auth]
+ *     security:
+ *       - bearerAuth: []
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/UpdateProfileInput'
+ *     responses:
+ *       200:
+ *         description: Profil berhasil diperbarui
+ *       400:
+ *         description: Data profil tidak valid
+ *       401:
+ *         description: Access token tidak valid
+ *       409:
+ *         description: Email sudah digunakan
+ */
+router.put('/profile', authenticateToken, controller.updateProfile);
 
 module.exports = router;
